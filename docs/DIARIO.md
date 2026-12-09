@@ -577,3 +577,13 @@ Medida a rolagem das telas que faltavam, no Chrome, em quadros de 360×640, 360�
 **Publicação (versão 1.3.3):** subida de 1.3.2 para 1.3.3 (só ajuste de layout, nenhuma regra mudou). `servidor/` e `src/logica/` ficaram iguais, então o contêiner `tres-palavras-online` não deve ser recriado (conferido depois do deploy, abaixo).
 
 **Verificado depois do deploy (versão 1.3.3):** o site publicado serve o CSS novo (contém `online-jogadora` com as regras do celular), o contêiner `tres-palavras` foi recriado e o `tres-palavras-online` seguiu no ar há 30 horas, sem reinício. Commit publicado `25eebd2`, tag e release `v1.3.3`: https://github.com/Saulorangel87/Jogo-das-3-palavras/releases/tag/v1.3.3.
+
+## 2026-12-09 — Dependências do Dependabot (versão 1.3.4)
+
+Pedido do Saulo: analisar os PRs abertos pelo bot, fazer o merge e o deploy se for necessário.
+
+- **PR #2** (`terser` 5.51.2 → 5.51.4, usado pelo plugin legado do Vite no build): mesclado em `51d0e39`. Sozinho não pedia deploy (só ferramenta de build).
+- **PR #4** (`servidor/`: `ws` 8.21.3 → 8.23.2, `engine.io` 6.6.11 → 6.6.13, `socket.io-adapter` 2.5.8 → 2.5.9): corrige GHSA-37g9-w4hg-h9qr (alto), que permitia esgotar a memória do servidor online com respostas automáticas de pong. Mesclado em `e999035`. Como muda o servidor, pede deploy, e o contêiner `tres-palavras-online` é recriado (salas abertas na hora são apagadas).
+- **Validação local (o repositório não tem CI):** `npm ci` na raiz e em `servidor/`, 249 testes passando (20 arquivos), `npm run build` ok, `npm audit` de `servidor/` sem vulnerabilidades.
+- **Fica em aberto:** na raiz, o `npm audit` ainda acusa o mesmo `ws` via `socket.io-client` → `engine.io-client`. No navegador o cliente usa o WebSocket nativo, então não chega ao jogo publicado; some quando o Dependabot atualizar o cliente.
+- Versão 1.3.4 (só dependências, sem mudança visível).
