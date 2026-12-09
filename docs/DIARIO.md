@@ -587,3 +587,4 @@ Pedido do Saulo: analisar os PRs abertos pelo bot, fazer o merge e o deploy se f
 - **Validação local (o repositório não tem CI):** `npm ci` na raiz e em `servidor/`, 249 testes passando (20 arquivos), `npm run build` ok, `npm audit` de `servidor/` sem vulnerabilidades.
 - **Fica em aberto:** na raiz, o `npm audit` ainda acusa o mesmo `ws` via `socket.io-client` → `engine.io-client`. No navegador o cliente usa o WebSocket nativo, então não chega ao jogo publicado; some quando o Dependabot atualizar o cliente.
 - Versão 1.3.4 (só dependências, sem mudança visível).
+- **Verificado depois do deploy (09/12/2026):** os dois contêineres foram recriados (`tres-palavras-online` com `ws` 8.23.2 dentro), site 200, `/socket.io/` 200 pela origem do jogo e 403 por origem estranha. Commit publicado `028e6fd`, tag e release `v1.3.4`: https://github.com/Saulorangel87/Jogo-das-3-palavras/releases/tag/v1.3.4.
