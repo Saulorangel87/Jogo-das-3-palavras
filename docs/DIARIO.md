@@ -602,3 +602,4 @@ Pedido do Saulo: analisar os PRs abertos pelo bot, fazer o merge e o deploy se f
 
 - **PR #6** (`engine.io-client` 6.6.7 → 6.6.9, `ws` 8.21.3 → 8.23.3, só `package-lock.json`): resolve o alerta alto do `ws` que estava em aberto na raiz. No navegador o cliente usa o WebSocket nativo.
 - **Validação local:** 249 testes, `npm run build` ok, `npm audit` da raiz sem vulnerabilidades.
+- **Verificado depois do deploy (17/12/2026):** site 200, `/socket.io/` 200 pela origem do jogo e 403 por origem estranha. Commit publicado `d013ecb`, release `v1.3.6`.
