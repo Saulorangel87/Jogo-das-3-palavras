@@ -597,3 +597,8 @@ Pedido do Saulo: analisar os PRs abertos pelo bot, fazer o merge e o deploy se f
 - **Validação local (o repositório não tem CI):** `npm ci` na raiz e em `servidor/`, 249 testes passando (20 arquivos), `npm run build` ok.
 - **Fica em aberto:** o `npm audit` da raiz ainda acusa o `ws` via `socket.io-client` → `engine.io-client` (não chega ao jogo no navegador).
 - **Verificado depois do deploy (17/12/2026):** os dois contêineres foram recriados, site 200, `/socket.io/` 200 pela origem do jogo e 403 por origem estranha. Commit publicado `b1d1343`, tag e release `v1.3.5`: https://github.com/Saulorangel87/Jogo-das-3-palavras/releases/tag/v1.3.5.
+
+## 2026-12-17 — Alerta do `ws` no cliente (versão 1.3.6)
+
+- **PR #6** (`engine.io-client` 6.6.7 → 6.6.9, `ws` 8.21.3 → 8.23.3, só `package-lock.json`): resolve o alerta alto do `ws` que estava em aberto na raiz. No navegador o cliente usa o WebSocket nativo.
+- **Validação local:** 249 testes, `npm run build` ok, `npm audit` da raiz sem vulnerabilidades.
